@@ -1,0 +1,470 @@
+{
+  "gateway": {
+    "url": "http://localhost:8088",
+    "description": "API Gateway - Punto de entrada único para todos los servicios"
+  },
+  "services": {
+    "clientes-service": {
+      "puerto_directo": 9090,
+      "puerto_gateway": 8088,
+      "rutas_gateway": "/api/clientes/**",
+      "endpoints": [
+        {
+          "path": "/api/clientes/crear",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/clientes/crear",
+          "directo": "http://localhost:9090/api/clientes/crear",
+          "description": "Crear nuevo cliente"
+        },
+        {
+          "path": "/api/clientes",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/clientes",
+          "directo": "http://localhost:9090/api/clientes",
+          "description": "Listar todos los clientes"
+        },
+        {
+          "path": "/api/clientes/{dni}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/clientes/{dni}",
+          "directo": "http://localhost:9090/api/clientes/{dni}",
+          "description": "Obtener cliente por DNI"
+        },
+        {
+          "path": "/api/clientes/{dni}",
+          "method": "PUT",
+          "gateway": "http://localhost:8088/api/clientes/{dni}",
+          "directo": "http://localhost:9090/api/clientes/{dni}",
+          "description": "Actualizar cliente"
+        },
+        {
+          "path": "/api/clientes/{dni}",
+          "method": "DELETE",
+          "gateway": "http://localhost:8088/api/clientes/{dni}",
+          "directo": "http://localhost:9090/api/clientes/{dni}",
+          "description": "Eliminar cliente"
+        },
+        {
+          "path": "/api/clientes/solicitud/nueva",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/clientes/solicitud/nueva",
+          "directo": "http://localhost:9090/api/clientes/solicitud/nueva",
+          "description": "Cliente crea nueva solicitud"
+        },
+        {
+          "path": "/api/clientes/{dni}/solicitudes",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/clientes/{dni}/solicitudes",
+          "directo": "http://localhost:9090/api/clientes/{dni}/solicitudes",
+          "description": "Listar solicitudes de un cliente"
+        },
+        {
+          "path": "/api/clientes/{dni}/solicitudes/{solicitudId}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/clientes/{dni}/solicitudes/{solicitudId}",
+          "directo": "http://localhost:9090/api/clientes/{dni}/solicitudes/{solicitudId}",
+          "description": "Obtener solicitud específica de cliente"
+        },
+        {
+          "path": "/api/clientes/{dni}/solicitudes/{solicitudId}/estado",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/clientes/{dni}/solicitudes/{solicitudId}/estado",
+          "directo": "http://localhost:9090/api/clientes/{dni}/solicitudes/{solicitudId}/estado",
+          "description": "Obtener estado de solicitud"
+        },
+        {
+          "path": "/api/contenedores",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/contenedores",
+          "directo": "http://localhost:9090/api/contenedores",
+          "description": "Crear contenedor"
+        },
+        {
+          "path": "/api/contenedores/{id}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/contenedores/{id}",
+          "directo": "http://localhost:9090/api/contenedores/{id}",
+          "description": "Obtener contenedor por ID"
+        },
+        {
+          "path": "/api/contenedores",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/contenedores",
+          "directo": "http://localhost:9090/api/contenedores",
+          "description": "Listar todos los contenedores"
+        },
+        {
+          "path": "/api/contenedores/cliente/{dni}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/contenedores/cliente/{dni}",
+          "directo": "http://localhost:9090/api/contenedores/cliente/{dni}",
+          "description": "Contenedores de un cliente"
+        },
+        {
+          "path": "/api/contenedores/pendientes",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/contenedores/pendientes",
+          "directo": "http://localhost:9090/api/contenedores/pendientes",
+          "description": "Contenedores pendientes"
+        },
+        {
+          "path": "/api/contenedores/en_deposito",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/contenedores/en_deposito",
+          "directo": "http://localhost:9090/api/contenedores/en_deposito",
+          "description": "Contenedores en depósito"
+        }
+      ]
+    },
+    "flota-service": {
+      "puerto_directo": 8082,
+      "puerto_interno": 8084,
+      "puerto_gateway": 8088,
+      "rutas_gateway": "/api/camiones/** /api/tarifas/**",
+      "endpoints": [
+        {
+          "path": "/api/camiones",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/camiones",
+          "directo": "http://localhost:8082/api/camiones",
+          "description": "Crear camión"
+        },
+        {
+          "path": "/api/camiones",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/camiones",
+          "directo": "http://localhost:8082/api/camiones",
+          "description": "Listar todos los camiones"
+        },
+        {
+          "path": "/api/camiones/elegibles",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/camiones/elegibles",
+          "directo": "http://localhost:8082/api/camiones/elegibles",
+          "description": "Camiones elegibles para asignación"
+        },
+        {
+          "path": "/api/camiones/{id}/disponibilidad",
+          "method": "PATCH",
+          "gateway": "http://localhost:8088/api/camiones/{id}/disponibilidad",
+          "directo": "http://localhost:8082/api/camiones/{id}/disponibilidad",
+          "description": "Actualizar disponibilidad de camión"
+        },
+        {
+          "path": "/api/tarifas",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/tarifas",
+          "directo": "http://localhost:8082/api/tarifas",
+          "description": "Listar tarifas"
+        },
+        {
+          "path": "/api/tarifas/{id}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/tarifas/{id}",
+          "directo": "http://localhost:8082/api/tarifas/{id}",
+          "description": "Obtener tarifa por ID"
+        },
+        {
+          "path": "/api/tarifas",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/tarifas",
+          "directo": "http://localhost:8082/api/tarifas",
+          "description": "Crear tarifa"
+        },
+        {
+          "path": "/api/tarifas/{id}",
+          "method": "PUT",
+          "gateway": "http://localhost:8088/api/tarifas/{id}",
+          "directo": "http://localhost:8082/api/tarifas/{id}",
+          "description": "Actualizar tarifa"
+        },
+        {
+          "path": "/api/tarifas/{id}",
+          "method": "DELETE",
+          "gateway": "http://localhost:8088/api/tarifas/{id}",
+          "directo": "http://localhost:8082/api/tarifas/{id}",
+          "description": "Eliminar tarifa"
+        }
+      ]
+    },
+    "operaciones-service": {
+      "puerto_directo": 8083,
+      "puerto_interno": 8082,
+      "puerto_gateway": 8088,
+      "rutas_gateway": "/api/v1/ciudades/** /api/v1/depositos/**",
+      "endpoints": [
+        {
+          "path": "/api/v1/ciudades",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/ciudades",
+          "directo": "http://localhost:8083/api/v1/ciudades",
+          "description": "Listar ciudades"
+        },
+        {
+          "path": "/api/v1/ciudades/{id}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/ciudades/{id}",
+          "directo": "http://localhost:8083/api/v1/ciudades/{id}",
+          "description": "Obtener ciudad por ID"
+        },
+        {
+          "path": "/api/v1/ciudades",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/v1/ciudades",
+          "directo": "http://localhost:8083/api/v1/ciudades",
+          "description": "Crear ciudad"
+        },
+        {
+          "path": "/api/v1/ciudades/{id}",
+          "method": "PUT",
+          "gateway": "http://localhost:8088/api/v1/ciudades/{id}",
+          "directo": "http://localhost:8083/api/v1/ciudades/{id}",
+          "description": "Actualizar ciudad"
+        },
+        {
+          "path": "/api/v1/ciudades/{id}",
+          "method": "DELETE",
+          "gateway": "http://localhost:8088/api/v1/ciudades/{id}",
+          "directo": "http://localhost:8083/api/v1/ciudades/{id}",
+          "description": "Eliminar ciudad"
+        },
+        {
+          "path": "/api/v1/depositos",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/depositos",
+          "directo": "http://localhost:8083/api/v1/depositos",
+          "description": "Listar depósitos"
+        },
+        {
+          "path": "/api/v1/depositos/{id}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/depositos/{id}",
+          "directo": "http://localhost:8083/api/v1/depositos/{id}",
+          "description": "Obtener depósito por ID"
+        },
+        {
+          "path": "/api/v1/depositos/ciudad/{idCiudad}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/depositos/ciudad/{idCiudad}",
+          "directo": "http://localhost:8083/api/v1/depositos/ciudad/{idCiudad}",
+          "description": "Depósitos por ciudad"
+        },
+        {
+          "path": "/api/v1/depositos",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/v1/depositos",
+          "directo": "http://localhost:8083/api/v1/depositos",
+          "description": "Crear depósito"
+        },
+        {
+          "path": "/api/v1/depositos/{id}",
+          "method": "PUT",
+          "gateway": "http://localhost:8088/api/v1/depositos/{id}",
+          "directo": "http://localhost:8083/api/v1/depositos/{id}",
+          "description": "Actualizar depósito"
+        },
+        {
+          "path": "/api/v1/depositos/{id}",
+          "method": "DELETE",
+          "gateway": "http://localhost:8088/api/v1/depositos/{id}",
+          "directo": "http://localhost:8083/api/v1/depositos/{id}",
+          "description": "Eliminar depósito"
+        }
+      ]
+    },
+    "solicitudes-service": {
+      "puerto_directo": 8087,
+      "puerto_interno": 8081,
+      "puerto_gateway": 8088,
+      "rutas_gateway": "/api/v1/solicitudes/** /api/v1/rutas/** /api/v1/tramos/** /api/v1/catalogo/**",
+      "endpoints": [
+        {
+          "path": "/api/v1/solicitudes",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/v1/solicitudes",
+          "directo": "http://localhost:8087/api/v1/solicitudes",
+          "description": "Crear solicitud"
+        },
+        {
+          "path": "/api/v1/solicitudes",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/solicitudes",
+          "directo": "http://localhost:8087/api/v1/solicitudes",
+          "description": "Listar solicitudes"
+        },
+        {
+          "path": "/api/v1/solicitudes/{id}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/solicitudes/{id}",
+          "directo": "http://localhost:8087/api/v1/solicitudes/{id}",
+          "description": "Obtener solicitud por ID"
+        },
+        {
+          "path": "/api/v1/solicitudes/{id}",
+          "method": "DELETE",
+          "gateway": "http://localhost:8088/api/v1/solicitudes/{id}",
+          "directo": "http://localhost:8087/api/v1/solicitudes/{id}",
+          "description": "Eliminar solicitud"
+        },
+        {
+          "path": "/api/v1/solicitudes/{id}/rutas/tentativas",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/v1/solicitudes/{id}/rutas/tentativas",
+          "directo": "http://localhost:8087/api/v1/solicitudes/{id}/rutas/tentativas",
+          "description": "Generar rutas tentativas para solicitud"
+        },
+        {
+          "path": "/api/v1/solicitudes/{id}/estado",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/solicitudes/{id}/estado",
+          "directo": "http://localhost:8087/api/v1/solicitudes/{id}/estado",
+          "description": "Obtener estado de solicitud"
+        },
+        {
+          "path": "/api/v1/solicitudes/{id}/estado/{idEstado}",
+          "method": "PUT",
+          "gateway": "http://localhost:8088/api/v1/solicitudes/{id}/estado/{idEstado}",
+          "directo": "http://localhost:8087/api/v1/solicitudes/{id}/estado/{idEstado}",
+          "description": "Actualizar estado de solicitud"
+        },
+        {
+          "path": "/api/v1/solicitudes/{id}/asignar-ruta/{idRuta}",
+          "method": "PUT",
+          "gateway": "http://localhost:8088/api/v1/solicitudes/{id}/asignar-ruta/{idRuta}",
+          "directo": "http://localhost:8087/api/v1/solicitudes/{id}/asignar-ruta/{idRuta}",
+          "description": "Asignar ruta a solicitud"
+        },
+        {
+          "path": "/api/v1/solicitudes/{id}/cerrar",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/v1/solicitudes/{id}/cerrar",
+          "directo": "http://localhost:8087/api/v1/solicitudes/{id}/cerrar",
+          "description": "Cerrar solicitud"
+        },
+        {
+          "path": "/api/v1/rutas",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/rutas",
+          "directo": "http://localhost:8087/api/v1/rutas",
+          "description": "Listar rutas"
+        },
+        {
+          "path": "/api/v1/rutas/{id}",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/rutas/{id}",
+          "directo": "http://localhost:8087/api/v1/rutas/{id}",
+          "description": "Obtener ruta por ID"
+        },
+        {
+          "path": "/api/v1/rutas/{id}/tramos",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/rutas/{id}/tramos",
+          "directo": "http://localhost:8087/api/v1/rutas/{id}/tramos",
+          "description": "Obtener tramos de una ruta"
+        },
+        {
+          "path": "/api/v1/rutas/{idRuta}/tramos",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/v1/rutas/{idRuta}/tramos",
+          "directo": "http://localhost:8087/api/v1/rutas/{idRuta}/tramos",
+          "description": "Agregar tramo a ruta"
+        },
+        {
+          "path": "/api/v1/rutas",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/v1/rutas",
+          "directo": "http://localhost:8087/api/v1/rutas",
+          "description": "Crear ruta"
+        },
+        {
+          "path": "/api/v1/tramos",
+          "method": "POST",
+          "gateway": "http://localhost:8088/api/v1/tramos",
+          "directo": "http://localhost:8087/api/v1/tramos",
+          "description": "Crear tramo"
+        },
+        {
+          "path": "/api/v1/tramos/{id}/asignar-camion/{idCamion}",
+          "method": "PUT",
+          "gateway": "http://localhost:8088/api/v1/tramos/{id}/asignar-camion/{idCamion}",
+          "directo": "http://localhost:8087/api/v1/tramos/{id}/asignar-camion/{idCamion}",
+          "description": "Asignar camión a tramo"
+        },
+        {
+          "path": "/api/v1/tramos/{id}/iniciar",
+          "method": "PUT",
+          "gateway": "http://localhost:8088/api/v1/tramos/{id}/iniciar",
+          "directo": "http://localhost:8087/api/v1/tramos/{id}/iniciar",
+          "description": "Iniciar tramo"
+        },
+        {
+          "path": "/api/v1/tramos/{id}/finalizar",
+          "method": "PUT",
+          "gateway": "http://localhost:8088/api/v1/tramos/{id}/finalizar",
+          "directo": "http://localhost:8087/api/v1/tramos/{id}/finalizar",
+          "description": "Finalizar tramo"
+        },
+        {
+          "path": "/api/v1/catalogo/estados",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/catalogo/estados",
+          "directo": "http://localhost:8087/api/v1/catalogo/estados",
+          "description": "Obtener catálogo de estados"
+        },
+        {
+          "path": "/api/v1/catalogo/tipos-tramo",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/v1/catalogo/tipos-tramo",
+          "directo": "http://localhost:8087/api/v1/catalogo/tipos-tramo",
+          "description": "Obtener tipos de tramo"
+        }
+      ]
+    },
+    "maps-adapter": {
+      "puerto_directo": 8089,
+      "puerto_interno": 8085,
+      "puerto_gateway": 8088,
+      "rutas_gateway": "/api/distancia/**",
+      "endpoints": [
+        {
+          "path": "/api/distancia",
+          "method": "GET",
+          "gateway": "http://localhost:8088/api/distancia",
+          "directo": "http://localhost:8089/api/distancia",
+          "description": "Calcular distancia entre coordenadas",
+          "params": "?latitud1=X&longitud1=Y&latitud2=A&longitud2=B"
+        }
+      ]
+    }
+  },
+  "configuracion_gateway": {
+    "nota": "Para configurar el gateway, agregar estas rutas en application.yml del gateway-service",
+    "rutas_sugeridas": {
+      "clientes": {
+        "id": "clientes-service",
+        "uri": "http://clientes-service:9090",
+        "predicates": ["Path=/api/clientes/**, /api/contenedores/**"]
+      },
+      "flota": {
+        "id": "flota-service",
+        "uri": "http://flota-service:8084",
+        "predicates": ["Path=/api/camiones/**, /api/tarifas/**"]
+      },
+      "operaciones": {
+        "id": "operaciones-service",
+        "uri": "http://operaciones-service:8082",
+        "predicates": ["Path=/api/v1/ciudades/**, /api/v1/depositos/**"]
+      },
+      "solicitudes": {
+        "id": "solicitudes-service",
+        "uri": "http://solicitudes-service:8081",
+        "predicates": ["Path=/api/v1/solicitudes/**, /api/v1/rutas/**, /api/v1/tramos/**, /api/v1/catalogo/**"]
+      },
+      "maps": {
+        "id": "maps-adapter",
+        "uri": "http://maps-adapter:8085",
+        "predicates": ["Path=/api/distancia/**"]
+      }
+    }
+  }
+}

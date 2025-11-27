@@ -1,0 +1,23 @@
+server:
+  port: 8085
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+google:
+  maps:
+    # AQUI EL CAMBIO: Le decimos que busque la variable de entorno,
+    # y si no la encuentra, usa la clave fija (opcional).
+    apikey: ${GOOGLE_MAPS_API_KEY:AIzaSyDvgkOiWvu2dwTpaRsXnkE0AixrXU8vdSA}

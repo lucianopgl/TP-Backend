@@ -1,0 +1,98 @@
+############################
+# OS / Editor basura
+############################
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/
+
+############################
+# IDEs Java
+############################
+# IntelliJ / Android Studio
+*.iml
+.idea/
+# (si algún día quieren compartir codeStyles/inspectionProfiles,
+#  se versiona puntualmente y se elimina esta línea)
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+############################
+# Java / Maven
+############################
+# Compilados y build
+target/
+**/target/
+out/
+bin/
+*.class
+
+# Maven backups y generados
+pom.xml.versionsBackup
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+
+# Surefire / Failsafe / Reports
+**/surefire-reports/
+**/failsafe-reports/
+**/test-results/
+**/jacoco.exec
+**/jacoco*.xml
+**/jacoco*.csv
+**/site/
+
+############################
+# Logs / dumps
+############################
+*.log
+logs/
+**/hs_err_pid*.log
+**/replay_pid*.log
+*.hprof
+
+############################
+# Bases de datos embebidas
+############################
+# H2
+*.mv.db
+*.h2.db
+*.trace.db
+
+# Derby/otros (por si acaso)
+derby.log
+
+############################
+# Configs sensibles / temporales
+############################
+.env
+.env.*
+*.pid
+
+############################
+# Archivos varios
+############################
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z

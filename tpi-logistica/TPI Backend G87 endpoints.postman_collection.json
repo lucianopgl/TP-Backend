@@ -1,0 +1,454 @@
+{
+	"info": {
+		"_postman_id": "1fc12b86-fe86-4908-a8db-a725a9811731",
+		"name": "TPI Backend G87 endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50100781",
+		"_collection_link": "https://masc1max-3888192.postman.co/workspace/maxim's-Workspace~cbf0bda8-f01b-40c4-8d5a-897b1fecabce/collection/50100781-1fc12b86-fe86-4908-a8db-a725a9811731?action=share&source=collection_link&creator=50100781"
+	},
+	"item": [
+		{
+			"name": "Clientes Service",
+			"item": [
+				{
+					"name": "Clientes",
+					"item": [
+						{
+							"name": "Crear Cliente",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"dni\": \"12345678\",\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Pérez\",\n  \"email\": \"juan.perez@email.com\",\n  \"telefono\": \"+54-11-4567-8901\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8088/api/clientes/crear",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"clientes",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Clientes",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/clientes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"clientes"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtener Cliente por DNI",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/clientes/:dni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"clientes",
+										":dni"
+									],
+									"variable": [
+										{
+											"key": "dni",
+											"value": "12345678"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Actualizar Cliente",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nombre\": \"Juan Actualizado\",\n  \"apellido\": \"Pérez\",\n  \"email\": \"juan.nuevo@email.com\",\n  \"telefono\": \"+54-11-4567-8902\"\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8088/api/clientes/:dni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"clientes",
+										":dni"
+									],
+									"variable": [
+										{
+											"key": "dni",
+											"value": "12345678"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Eliminar Cliente",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/clientes/:dni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"clientes",
+										":dni"
+									],
+									"variable": [
+										{
+											"key": "dni",
+											"value": "12345678"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cliente Crear Solicitud",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"direccionOrigen\": \"Av. Corrientes 1500, CABA\",\n  \"direccionDestino\": \"Av. Santa Fe 2000, CABA\",\n  \"fechaRetiro\": \"2025-11-25T10:00:00\",\n  \"contenedorId\": 1\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8088/api/clientes/solicitud/nueva",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"clientes",
+										"solicitud",
+										"nueva"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Solicitudes de Cliente",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/clientes/:dni/solicitudes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"clientes",
+										":dni",
+										"solicitudes"
+									],
+									"variable": [
+										{
+											"key": "dni",
+											"value": "12345678"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtener Solicitud de Cliente",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/clientes/:dni/solicitudes/:solicitudId",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"clientes",
+										":dni",
+										"solicitudes",
+										":solicitudId"
+									],
+									"variable": [
+										{
+											"key": "dni",
+											"value": "12345678"
+										},
+										{
+											"key": "solicitudId",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Estado de Solicitud",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/clientes/:dni/solicitudes/:solicitudId/estado",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"clientes",
+										":dni",
+										"solicitudes",
+										":solicitudId",
+										"estado"
+									],
+									"variable": [
+										{
+											"key": "dni",
+											"value": "12345678"
+										},
+										{
+											"key": "solicitudId",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Contenedores",
+					"item": [
+						{
+							"name": "Crear Contenedor",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"clienteDni\": \"12345678\",\n  \"descripcion\": \"Muebles de oficina\",\n  \"pesoKg\": 150.5,\n  \"altoCm\": 200,\n  \"anchoCm\": 100,\n  \"profundoCm\": 80\n}"
+								},
+								"url": {
+									"raw": "http://localhost:8088/api/contenedores",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"contenedores"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Contenedores",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/contenedores",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"contenedores"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtener Contenedor por ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/contenedores/:id",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"contenedores",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Contenedores de Cliente",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/contenedores/cliente/:dni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"contenedores",
+										"cliente",
+										":dni"
+									],
+									"variable": [
+										{
+											"key": "dni",
+											"value": "12345678"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Contenedores Pendientes",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/contenedores/pendientes",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"contenedores",
+										"pendientes"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Contenedores en Depósito",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8088/api/contenedores/en_deposito",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8088",
+									"path": [
+										"api",
+										"contenedores",
+										"en_deposito"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Flota Service",
+			"item": []
+		},
+		{
+			"name": "Operaciones service",
+			"item": []
+		},
+		{
+			"name": "Solicitudes Service",
+			"item": []
+		},
+		{
+			"name": "Maps Adapter",
+			"item": []
+		}
+	]
+}

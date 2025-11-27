@@ -1,0 +1,340 @@
+services:
+  # ===========================================
+  # BASES DE DATOS POSTGRESQL
+  # ===========================================
+  postgres-keycloak:
+    image: postgres:14-alpine
+    container_name: postgres-keycloak
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: keycloak
+    volumes:
+      - postgres-keycloak-data:/var/lib/postgresql/data
+    networks:
+      - tpi-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-solicitudes:
+    image: postgres:14-alpine
+    container_name: postgres-solicitudes
+    environment:
+      POSTGRES_DB: solicitudes_service_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5436:5432"
+    volumes:
+      - postgres-solicitudes-data:/var/lib/postgresql/data
+      - ./solicitudes-service/src/main/resources/data:/docker-entrypoint-initdb.d
+    networks:
+      - tpi-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-flota:
+    image: postgres:14-alpine
+    container_name: postgres-flota
+    environment:
+      POSTGRES_DB: flota_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-flota-data:/var/lib/postgresql/data
+      - ./flota-service/src/main/resources:/docker-entrypoint-initdb.d
+    networks:
+      - tpi-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-operaciones:
+    image: postgres:14-alpine
+    container_name: postgres-operaciones
+    environment:
+      POSTGRES_DB: operaciones_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-operaciones-data:/var/lib/postgresql/data
+      - ./operaciones-service/src/main/resources:/docker-entrypoint-initdb.d
+    networks:
+      - tpi-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-clientes:
+    image: postgres:14-alpine
+    container_name: postgres-clientes
+    environment:
+      POSTGRES_DB: clientes_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres-clientes-data:/var/lib/postgresql/data
+      - ./clientes-service/src/main/resources/data:/docker-entrypoint-initdb.d
+    networks:
+      - tpi-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ===========================================
+  # MICROSERVICIOS
+  # ===========================================
+
+  gateway-service:
+    build:
+      context: .
+      dockerfile: gateway-service/Dockerfile
+    container_name: gateway-service
+    ports:
+      - "8088:8088"
+    networks:
+      - tpi-network
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8081/realms/tpi-backend
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tpi-backend/protocol/openid-connect/certs
+    depends_on:
+      keycloak:
+        condition: service_healthy
+      solicitudes-service:
+        condition: service_healthy
+      flota-service:
+        condition: service_healthy
+      operaciones-service:
+        condition: service_healthy
+      clientes-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8088/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 200s # Aumentado para Windows
+
+  solicitudes-service:
+    build:
+      context: .
+      dockerfile: solicitudes-service/Dockerfile
+    container_name: solicitudes-service
+    ports:
+      - "8087:8081"
+    networks:
+      - tpi-network
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-solicitudes:5432/solicitudes_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      
+      # --- CORRECCIÓN DE PUERTOS INTERNOS ---
+      OPERACIONES_SERVICE_URL: http://operaciones-service:8082
+      FLOTA_SERVICE_URL: http://flota-service:8084
+      MAPS_SERVICE_URL: http://maps-adapter:8085
+      CLIENTES_SERVICE_URL: http://clientes-service:9090
+      
+      # KEYCLOAK
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8081/realms/tpi-backend
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tpi-backend/protocol/openid-connect/certs
+    depends_on:
+      postgres-solicitudes:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 200s # Aumentado para Windows
+
+  flota-service:
+    build:
+      context: .
+      dockerfile: flota-service/Dockerfile
+    container_name: flota-service
+    ports:
+      - "8082:8084"
+    networks:
+      - tpi-network
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-flota:5432/flota_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8081/realms/tpi-backend
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tpi-backend/protocol/openid-connect/certs
+    depends_on:
+      postgres-flota:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8084/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 200s # Aumentado para Windows
+
+  operaciones-service:
+    build:
+      context: .
+      dockerfile: operaciones-service/Dockerfile
+    container_name: operaciones-service
+    ports:
+      - "8083:8082"
+    networks:
+      - tpi-network
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-operaciones:5432/operaciones_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8081/realms/tpi-backend
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tpi-backend/protocol/openid-connect/certs
+    depends_on:
+      postgres-operaciones:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 200s # Aumentado para Windows
+
+  clientes-service:
+    build:
+      context: .
+      dockerfile: clientes-service/Dockerfile
+    container_name: clientes-service
+    ports:
+      - "9090:9090"
+    networks:
+      - tpi-network
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-clientes:5432/clientes_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SOLICITUDES_SERVICE_URL: http://solicitudes-service:8081
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8081/realms/tpi-backend
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tpi-backend/protocol/openid-connect/certs
+    depends_on:
+      postgres-clientes:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9090/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 200s # Aumentado para Windows
+
+  maps-adapter:
+    build:
+      context: .
+      dockerfile: maps-adapter/Dockerfile
+    container_name: maps-adapter
+    ports:
+      - "8089:8085"
+    networks:
+      - tpi-network
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8081/realms/tpi-backend
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tpi-backend/protocol/openid-connect/certs
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8085/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 200s # Aumentado para Windows
+
+  # ===========================================
+  # KEYCLOAK - Servidor de Autenticación
+  # ===========================================
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.3
+    container_name: keycloak
+    environment:
+      # Admin credentials
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin123
+      
+      # Database configuration
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres-keycloak:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+      
+      # HTTP configuration
+      KC_HOSTNAME_STRICT: false
+      KC_HOSTNAME_STRICT_HTTPS: false
+      KC_HTTP_ENABLED: true
+      KC_PROXY: edge
+      
+      # Health checks
+      KC_HEALTH_ENABLED: true
+      KC_METRICS_ENABLED: true
+    ports:
+      - "8081:8080"  # Host:8081 -> Container:8080
+    networks:
+      - tpi-network
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+    depends_on:
+      postgres-keycloak:
+        condition: service_healthy
+    command:
+      - start-dev
+    healthcheck:
+      # Healthcheck interno al puerto 8080
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/localhost/8080 && echo -e 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && cat <&3 | grep -q '200 OK'"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 200s # Aumentado para Windows
+
+# ===========================================
+# VOLUMENES Y REDES
+# ===========================================
+volumes:
+  postgres-keycloak-data:
+  postgres-solicitudes-data:
+  postgres-flota-data:
+  postgres-operaciones-data:
+  postgres-clientes-data:
+  keycloak-data:
+
+networks:
+  tpi-network:
+    driver: bridge
